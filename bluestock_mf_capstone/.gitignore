@@ -1,0 +1,10 @@
+EOT >> .gitignore
+__pycache__/
+*.ipynb_checkpoints
+data/raw/*
+data/processed/*
+data/db/*
+.DS_Store
+EOT
+venv/
+.venv/

@@ -1,0 +1,100 @@
+BLUESTOCK MF CAPSTONE — DATA QUALITY SUMMARY
+Generated: 2025-06-06 (Day 1 — Data Ingestion)
+=================================================================
+
+1. DATASET OVERVIEW
+----------------------------------------
+  fund_master              shape=(40, 15)     nulls=0    dups=0
+  nav_history              shape=(46000, 3)   nulls=0    dups=0
+  aum_by_fund_house        shape=(90, 5)      nulls=0    dups=0
+  monthly_sip_inflows      shape=(48, 6)      nulls=12   dups=0
+  category_inflows         shape=(144, 3)     nulls=0    dups=0
+  industry_folio_count     shape=(21, 6)      nulls=0    dups=0
+  scheme_performance       shape=(40, 19)     nulls=0    dups=0
+  investor_transactions    shape=(32778, 13)  nulls=0    dups=0
+  portfolio_holdings       shape=(322, 8)     nulls=0    dups=0
+  benchmark_indices        shape=(8050, 3)    nulls=0    dups=0
+
+2. ANOMALIES DETECTED
+----------------------------------------
+  ⚠ 04_monthly_sip_inflows.csv: nulls in ['yoy_growth_pct']
+      → 12 null values in yoy_growth_pct (Jan–Dec 2022).
+        Expected: first 12 months have no prior-year data to compare against.
+        Action: Leave as-is; handle with dropna() when computing YoY metrics.
+
+3. AMFI CODE VALIDATION
+----------------------------------------
+  Fund master codes  : 40
+  NAV history codes  : 40
+  Coverage           : 100.0%
+  Missing in NAV     : None  ✓
+  Extra in NAV       : None  ✓
+
+4. FUND MASTER EXPLORATION
+----------------------------------------
+  Fund Houses (10):
+    • Aditya Birla Sun Life MF
+    • Axis Mutual Fund
+    • DSP Mutual Fund
+    • HDFC Mutual Fund
+    • ICICI Prudential MF
+    • Kotak Mahindra MF
+    • Mirae Asset MF
+    • Nippon India MF
+    • SBI Mutual Fund
+    • UTI Mutual Fund
+
+  Categories (2):
+    • Debt
+    • Equity
+
+  Sub-categories (12):
+    • ELSS
+    • Flexi Cap
+    • Gilt
+    • Index
+    • Index/ETF
+    • Large & Mid Cap
+    • Large Cap
+    • Liquid
+    • Mid Cap
+    • Short Duration
+    • Small Cap
+    • Value
+
+  Risk Grades (5):
+    • High
+    • Low
+    • Moderate
+    • Moderately High
+    • Very High
+
+  SEBI Category Codes (9):
+    EC01 → Large Cap Equity
+    EC02 → Mid Cap Equity
+    EC03 → Small Cap Equity
+    EC04 → Large & Mid Cap
+    EC05 → Flexi Cap / Value / ELSS
+    EC06 → Index / ETF
+    DC01 → Debt – Short Duration
+    DC02 → Debt – Gilt
+    EI01 → Equity – Index
+
+5. KEY OBSERVATIONS
+----------------------------------------
+  • nav_history spans 2022-01-03 to 2025-12-31 (3 years of daily NAV).
+  • investor_transactions (32,778 rows) is the largest dataset — covers
+    SIP, lumpsum, redemption, and switch transactions from 2024.
+  • portfolio_holdings has a single portfolio_date (2025-12-31), indicating
+    a point-in-time snapshot rather than a time series.
+  • scheme_performance includes both return metrics (1yr/3yr/5yr) and
+    risk metrics (alpha, beta, Sharpe, Sortino, max drawdown).
+  • All AMFI codes in fund_master are fully covered in nav_history. ✓
+  • No duplicate rows found in any dataset. ✓
+
+6. RECOMMENDED NEXT STEPS (Day 2)
+----------------------------------------
+  • Parse date columns (launch_date, date, month) as datetime.
+  • Standardise fund_house names across datasets (slight variations exist).
+  • Merge fund_master + nav_history as the core analytical table.
+  • Load all cleaned tables into SQLite (data/db/bluestock_mf.db).
